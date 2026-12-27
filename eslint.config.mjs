@@ -8,6 +8,9 @@ import eslintConfigPrettier from 'eslint-config-prettier/flat';
 
 export default defineConfig([
     {
+        ignores: ['dist/**', 'node_modules/**'],
+    },
+    {
         files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
         languageOptions: { globals: { ...globals.browser, ...globals.node } },
     },
