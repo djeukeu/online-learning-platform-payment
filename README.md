@@ -31,12 +31,14 @@ The online learning platform's payment service is a REST API developed using Nod
 
 ## API Endpoints
 
-| Method | Endpoint           | Description       |
-| ------ | ------------------ | ----------------- |
-| GET    | `/api/payment`     | Get payments list |
-| GET    | `/api/payment/:id` | Get payment by ID |
-| POST   | `/api/payment`     | Make a payment    |
-| GET    | `health`           | healthcheck route |
+| Method | Endpoint           | Description                  |
+| ------ | ------------------ | ---------------------------- |
+| GET    | `/api/payment`     | Get payments list            |
+| GET    | `/api/payment/:id` | Get payment by ID            |
+| POST   | `/api/payment`     | Make a payment               |
+| GET    | `health`           | healthcheck route            |
+| GET    | `/api-docs`        | Swagger UI documentation     |
+| GET    | `/api-docs.json`   | OpenAPI 3 JSON specification |
 
 ## Scripts
 * Launch the project after build: `yarn start`
@@ -48,4 +50,3 @@ The online learning platform's payment service is a REST API developed using Nod
 * Launch docker compose: `yarn docker-compose`
 * Generate migration and migrate them (use only in development environment): `yarn prisma:dev`
 * Apply all pending migrations(use only in production environment): `yarn prisma:deploy`
-    
