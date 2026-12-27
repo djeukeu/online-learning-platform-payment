@@ -1,4 +1,5 @@
 import { createServer } from 'http';
+import swaggerUi from 'swagger-ui-express';
 
 import config from 'src/config';
 import { app } from 'src/services/express';
@@ -8,6 +9,7 @@ import authorizeRequest from './middleware/authorizeRequest';
 import paymentRouter from './routes/payment';
 import { databaseHealthcheck, serverHealth } from './routes/healthcheck';
 import errorHandler from './middleware/errorHandler';
+import swaggerSpec from './docs/swagger';
 
 const server = async () => {
     const httpServer = createServer(app);
@@ -16,6 +18,9 @@ const server = async () => {
 
     app.get('/health', serverHealth);
     app.get('/db-health', databaseHealthcheck);
+
+    app.get('/api-docs.json', (_req, res) => res.json(swaggerSpec));
+    app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
     app.use('/api/payment', authorizeRequest, paymentRouter);
     app.use(errorHandler);
