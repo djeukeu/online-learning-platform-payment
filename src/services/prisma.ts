@@ -10,8 +10,9 @@ export class Prisma {
         try {
             await Prisma.prisma.$connect();
             log.info(`🛠️ ${config.app_name} db connected!`);
-        } catch (err) {
-            log.error(err);
+        } catch (err: unknown) {
+            log.fatal({ err }, 'Database connection failed');
+            throw err;
         }
     }
 
@@ -23,6 +24,11 @@ export class Prisma {
             log.error(err);
             throw err;
         }
+    }
+
+    static async stop() {
+        await Prisma.prisma.$disconnect();
+        log.info('Database disconnected');
     }
 
     static context(): PrismaClient {

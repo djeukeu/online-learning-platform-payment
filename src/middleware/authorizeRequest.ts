@@ -14,6 +14,10 @@ const authorizeRequest = async (
 ) => {
     const authorization = req.headers.authorization;
     if (!authorization) {
+        req.log.warn(
+            { requestId: req.id },
+            'Authentication rejected: missing token'
+        );
         res.status(401).json({
             errcode: UNAUTHENTICATED,
             message: 'user is not authenticated',
@@ -26,6 +30,10 @@ const authorizeRequest = async (
         req.user = { id: decoded.id, role: decoded.role };
         next();
     } catch (err: Error | unknown) {
+        req.log.warn(
+            { err, requestId: req.id },
+            'Authentication rejected: invalid token'
+        );
         res.status(401).json({
             errcode: UNAUTHENTICATED,
             message: (err as Error).message,

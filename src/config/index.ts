@@ -20,6 +20,19 @@ const conf = convict({
             default: '',
             env: 'JWT',
         },
+        log_level: {
+            format: [
+                'fatal',
+                'error',
+                'warn',
+                'info',
+                'debug',
+                'trace',
+                'silent',
+            ],
+            default: 'info',
+            env: 'LOG_LEVEL',
+        },
     },
 });
 conf.validate({ allowed: 'strict' });
