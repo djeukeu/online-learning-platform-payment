@@ -21,8 +21,16 @@ const paymentRouter = Router();
  *     responses:
  *       200:
  *         description: Payment list
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/PaymentListResponse'
  *       401:
  *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ApiError'
  */
 paymentRouter.get('/', getAllPaymentController);
 
@@ -44,6 +52,10 @@ paymentRouter.get('/', getAllPaymentController);
  *     responses:
  *       200:
  *         description: Payment details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/PaymentResponse'
  *       400:
  *         description: Invalid payment ID
  *       401:
@@ -69,10 +81,22 @@ paymentRouter.get('/:id', getPaymentSchema, getPaymentController);
  *     responses:
  *       200:
  *         description: Payment created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/PaymentResponse'
  *       400:
  *         description: Invalid request
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ApiError'
  *       401:
  *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ApiError'
  */
 paymentRouter.post('/', postPaymentSchema, postPaymentController);
 
