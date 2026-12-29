@@ -19,7 +19,7 @@
 
     /* Emit */
     "outDir": "dist",
-    "removeComments": true,
+    "removeComments": false,
     "newLine": "lf",
     "preserveConstEnums": true,
 

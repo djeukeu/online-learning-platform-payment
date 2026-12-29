@@ -14,6 +14,10 @@ import log from 'src/logger';
  *     responses:
  *       200:
  *         description: Server is healthy
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/HealthResponse'
  */
 export const serverHealth = async (_req: Request, res: Response) => {
     res.status(200).json({
@@ -34,8 +38,16 @@ export const serverHealth = async (_req: Request, res: Response) => {
  *     responses:
  *       200:
  *         description: Database is healthy
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/HealthResponse'
  *       503:
  *         description: Database is unavailable
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/HealthResponse'
  */
 export const databaseHealthcheck = async (_req: Request, res: Response) => {
     try {
