@@ -100,15 +100,6 @@ const swaggerOptions: swaggerJsdoc.Options = {
                         message: {},
                     },
                 },
-                HealthResponse: {
-                    type: 'object',
-                    properties: {
-                        uptime: { type: 'number' },
-                        message: { type: 'string' },
-                        timestamp: { type: 'integer', format: 'int64' },
-                        db: { type: 'boolean' },
-                    },
-                },
             },
         },
         security: [{ bearerAuth: [] }],
